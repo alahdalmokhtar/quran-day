@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم - اليوم القرآني السادس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #10b981;
+      --primary-bg: #ecfdf5;
+      --accent: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-soft: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Tajawal', 'Cairo', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Login */
+    .login-screen {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+    }
+    .login-card {
+      background: #fff;
+      padding: 40px 32px;
+      border-radius: 22px;
+      width: 100%; max-width: 420px;
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+    .login-card .lock-icon {
+      width: 70px; height: 70px;
+      margin: 0 auto 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      box-shadow: 0 10px 25px -8px var(--primary);
+    }
+    .login-card h1 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+    .login-card p { color: var(--text-soft); margin-bottom: 22px; font-size: 14px; }
+    .login-card input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .login-card input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(5,150,105,0.12);
+    }
+    .login-card button {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 700; font-family: inherit;
+      cursor: pointer; transition: all .2s;
+    }
+    .login-card button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px var(--primary); }
+    .login-error { color: #ef4444; font-size: 13px; margin-bottom: 10px; display: none; }
+
+    /* Dashboard */
+    .dashboard { display: none; }
+    .topbar {
+      background: #fff;
+      padding: 16px 24px;
+      box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .topbar .brand {
+      display: flex; align-items: center; gap: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700; font-size: 18px;
+    }
+    .topbar .brand-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+    }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .topbar-actions button {
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 13px; font-weight: 600; font-family: inherit;
+      cursor: pointer; transition: all .2s;
+      border: 1px solid var(--border); background: #fff; color: var(--text);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .topbar-actions button:hover { background: var(--bg); }
+    .topbar-actions .logout { color: #ef4444; border-color: #fecaca; }
+    .topbar-actions .logout:hover { background: #fef2f2; }
+
+    .container { padding: 24px; max-width: 1400px; margin: 0 auto; }
+
+    /* Stats */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      opacity: 0.08;
+      transform: translate(30%,-30%);
+    }
+    .stat-card.green::before { background: var(--primary); }
+    .stat-card.amber::before { background: var(--accent); }
+    .stat-card.blue::before { background: #3b82f6; }
+    .stat-card.purple::before { background: #8b5cf6; }
+
+    .stat-card .icon {
+      width: 44px; height: 44px;
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; margin-bottom: 12px;
+    }
+    .stat-card.green .icon { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); }
+    .stat-card.amber .icon { background: linear-gradient(135deg, var(--accent), #b45309); }
+    .stat-card.blue .icon { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+    .stat-card.purple .icon { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+
+    .stat-card .label {
+      color: var(--text-soft);
+      font-size: 13px; font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .stat-card .value {
+      font-family: 'Cairo', sans-serif;
+      font-size: 30px; font-weight: 800;
+      color: var(--text);
+    }
+    .stat-card .sub {
+      font-size: 12px; color: var(--text-soft);
+      margin-top: 4px;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 18px; flex-wrap: wrap; gap: 10px;
+    }
+    .panel-header h2 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 18px; font-weight: 700;
+    }
+    .search-wrap {
+      position: relative; flex: 1; max-width: 380px;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 40px 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .search-wrap input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(5,150,105,0.1);
+    }
+    .search-wrap .icon {
+      position: absolute;
+      top: 50%; right: 12px;
+      transform: translateY(-50%);
+      color: var(--text-soft);
+    }
+
+    /* Path stats */
+    .path-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .path-item {
+      padding: 16px;
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      transition: all .2s;
+    }
+    .path-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px -4px rgba(5,150,105,0.15);
+    }
+    .path-item .path-name {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .path-item .path-count {
+      font-family: 'Cairo', sans-serif;
+      font-size: 26px; font-weight: 800;
+      color: var(--primary);
+    }
+    .path-item .bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .path-item .bar > span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+      border-radius: 3px;
+      transition: width .8s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th {
+      background: #f8fafc;
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--text-soft);
+      font-size: 12px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:hover td { background: #f8fafc; }
+    tr:last-child td { border-bottom: none; }
+    .num {
+      width: 38px; height: 38px;
+      background: var(--primary-bg);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px;
+      color: var(--primary);
+    }
+    .badge-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .check-icon {
+      color: var(--primary);
+      font-size: 18px;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-soft);
+    }
+    .empty-state svg { margin-bottom: 12px; opacity: 0.5; }
+
+    .loading {
+      text-align: center; padding: 50px;
+      color: var(--text-soft);
+    }
+    .spinner2 {
+      width: 36px; height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 768px) {
+      .topbar { padding: 12px 16px; }
+      .container { padding: 16px; }
+      th, td { padding: 10px 8px; font-size: 13px; }
+      .stat-card .value { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="lock-icon">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h1>لوحة إدارة اليوم القرآني</h1>
+      <p>الرجاء إدخال كلمة المرور للوصول إلى التسجيلات</p>
+      <div class="login-error" id="loginError">كلمة المرور غير صحيحة</div>
+      <input type="password" id="passwordInput" placeholder="••••••••" onkeypress="if(event.key==='Enter') login()" />
+      <button onclick="login()">دخول</button>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="dashboard" id="dashboard">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </div>
+        <span>لوحة إدارة اليوم القرآني السادس</span>
+      </div>
+      <div class="topbar-actions">
+        <button onclick="loadData()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          تحديث
+        </button>
+        <button onclick="exportCSV()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          تصدير CSV
+        </button>
+        <button class="logout" onclick="logout()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          خروج
+        </button>
+      </div>
+    </div>
+
+    <div class="container">
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat-card green">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="label">إجمالي التسجيلات</div>
+          <div class="value" id="statTotal">0</div>
+          <div class="sub">منذ فتح التسجيل</div>
+        </div>
+
+        <div class="stat-card amber">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="label">تسجيلات اليوم</div>
+          <div class="value" id="statToday">0</div>
+          <div class="sub" id="statTodayDate"></div>
+        </div>
+
+        <div class="stat-card blue">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <div class="label">تسجيلات هذا الأسبوع</div>
+          <div class="value" id="statWeek">0</div>
+          <div class="sub">آخر 7 أيام</div>
+        </div>
+
+        <div class="stat-card purple">
+          <div class="icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="label">متوسط العمر</div>
+          <div class="value" id="statAge">-</div>
+          <div class="sub">سنة</div>
+        </div>
+      </div>
+
+      <!-- Path stats -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>📊 توزيع المسارات</h2>
+        </div>
+        <div class="path-stats" id="pathStats">
+          <div class="loading"><div class="spinner2"></div>جاري التحميل...</div>
+        </div>
+      </div>
+
+      <!-- Registrations table -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>📋 جميع التسجيلات</h2>
+          <div class="search-wrap">
+            <span class="icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="text" id="searchInput" placeholder="ابحث بالاسم، الجوال، المسار..." oninput="renderTable()" />
+          </div>
+        </div>
+
+        <div id="tableContainer">
+          <div class="loading"><div class="spinner2"></div>جاري تحميل البيانات...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================
+    // ⚠️ غيّر القيمتين أدناه قبل الاستخدام
+    // ============================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxY5gMd2t_7HukdwqguAh0uc_vFEyQkkFX6--fXCAuRjLsznGRKvG_RUdE4E4oMmLyWdw/exec";
+    // كلمة السر لا تُكتب هنا: يتحقق منها Google Apps Script
+    let adminPassword = "";
+    const store = {
+      get() { try { return sessionStorage.getItem('admin_pwd') || ''; } catch (e) { return ''; } },
+      set(v) { try { sessionStorage.setItem('admin_pwd', v); } catch (e) {} },
+      clear() { try { sessionStorage.removeItem('admin_pwd'); } catch (e) {} }
+    };
+    function normalizePassword(v) {
+      return v.trim().replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    }
+    // ============================================================
+
+    let allData = [];
+    let allHeaders = [];
+
+    function showLoginError(msg) {
+      const el = document.getElementById('loginError');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+
+    async function login(saved) {
+      const pwd = saved || normalizePassword(document.getElementById('passwordInput').value);
+      if (!pwd) return showLoginError('أدخلي كلمة المرور');
+      showLoginError('جاري التحقق...');
+      let json;
+      try {
+        const res = await fetch(`${SCRIPT_URL}?password=${encodeURIComponent(pwd)}`);
+        json = await res.json();
+      } catch (e) {
+        return showLoginError('تعذّر الاتصال بالخادم. تأكدي من إعدادات النشر في Apps Script');
+      }
+      if (!json.success) {
+        store.clear();
+        return showLoginError(json.error || 'كلمة المرور غير صحيحة');
+      }
+      adminPassword = pwd;
+      store.set(pwd);
+      showDashboard();
+    }
+
+    function logout() {
+      store.clear();
+      location.reload();
+    }
+
+    function showDashboard() {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      loadData();
+    }
+
+    if (store.get()) {
+      login(store.get());
+    }
+
+    async function loadData() {
+      if (SCRIPT_URL === "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE") {
+        document.getElementById('tableContainer').innerHTML = 
+          '<div class="empty-state"><h3>⚠️ لم يتم الربط بعد</h3><p>الرجاء تعديل SCRIPT_URL في ملف admin.html</p></div>';
+        return;
+      }
+
+      document.getElementById('tableContainer').innerHTML = 
+        '<div class="loading"><div class="spinner2"></div>جاري التحميل...</div>';
+
+      try {
+        const res = await fetch(`${SCRIPT_URL}?password=${encodeURIComponent(adminPassword)}`);
+        const json = await res.json();
+
+        if (!json.success) throw new Error(json.error || 'خطأ');
+
+        allHeaders = json.headers || [];
+        allData = json.data || [];
+        renderStats();
+        renderPathStats();
+        renderTable();
+      } catch (err) {
+        document.getElementById('tableContainer').innerHTML = 
+          '<div class="empty-state"><h3>❌ تعذّر جلب البيانات</h3><p>' + err.message + '</p></div>';
+      }
+    }
+
+    function renderStats() {
+      const total = allData.length;
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const weekAgo = new Date();
+      weekAgo.setDate(weekAgo.getDate() - 7);
+
+      let todayCount = 0, weekCount = 0, ageSum = 0, ageCount = 0;
+
+      allData.forEach(row => {
+        const ts = row[0] instanceof Date ? row[0] : new Date(row[0]);
+        if (ts >= today) todayCount++;
+        if (ts >= weekAgo) weekCount++;
+        // Age is row[3]
+        const age = parseInt(row[3]);
+        if (!isNaN(age) && age > 0) {
+          ageSum += age;
+          ageCount++;
+        }
+      });
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statToday').textContent = todayCount;
+      document.getElementById('statTodayDate').textContent = 
+        today.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('statWeek').textContent = weekCount;
+      document.getElementById('statAge').textContent = ageCount > 0 ? Math.round(ageSum / ageCount) : '-';
+    }
+
+    function renderPathStats() {
+      const counts = {};
+      const pathOrder = [
+        'سرد (5 أجزاء) غيبًا',
+        'سرد (10 أجزاء) غيبًا',
+        'سرد (15 أجزاء) غيبًا',
+        'سرد (20 أجزاء) غيبًا',
+        'سرد (25 أجزاء) غيبًا',
+        'سرد المصحف كاملًا غيبًا'
+      ];
+
+      allData.forEach(row => {
+        const path = row[6] || 'غير محدد';
+        counts[path] = (counts[path] || 0) + 1;
+      });
+
+      const max = Math.max(...Object.values(counts), 1);
+      const container = document.getElementById('pathStats');
+
+      if (Object.keys(counts).length === 0) {
+        container.innerHTML = '<div class="empty-state" style="grid-column:1/-1">لا توجد بيانات بعد</div>';
+        return;
+      }
+
+      // Show in fixed order
+      let html = '';
+      pathOrder.forEach(p => {
+        const c = counts[p] || 0;
+        html += `
+          <div class="path-item">
+            <div class="path-name">${escapeHtml(p)}</div>
+            <div class="path-count">${c}</div>
+            <div class="bar"><span style="width:${(c/max)*100}%"></span></div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = !q ? allData : allData.filter(row => 
+        row.some(cell => String(cell).toLowerCase().includes(q))
+      );
+
+      const container = document.getElementById('tableContainer');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-state"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><h3>لا توجد نتائج</h3><p>لم يتم العثور على تسجيلات</p></div>';
+        return;
+      }
+
+      const rows = filtered.slice().reverse();
+      const startNum = allData.length - filtered.length + 1;
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>التاريخ والوقت</th>
+                <th>الاسم</th>
+                <th>الجوال</th>
+                <th>العمر</th>
+                <th>المرحلة/الوظيفة</th>
+                <th>الأجزاء</th>
+                <th>المسار</th>
+                <th>تعهد</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((row, i) => {
+                const ts = row[0] instanceof Date ? row[0] : new Date(row[0]);
+                const dateStr = isNaN(ts) ? '-' : ts.toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
+                const age = row[3] || '-';
+                const stage = row[4] || '-';
+                const juz = row[5] || '-';
+                const path = row[6] || '-';
+                const agree = row[7] === 'نعم' || row[7] === true || row[7] === 'true';
+                return `
+                  <tr>
+                    <td><div class="num">${startNum + i}</div></td>
+                    <td>${dateStr}</td>
+                    <td><strong>${escapeHtml(row[1] || '')}</strong></td>
+                    <td><a href="tel:${escapeHtml(row[2] || '')}" style="color:var(--primary);text-decoration:none;font-weight:600">${escapeHtml(row[2] || '')}</a></td>
+                    <td><strong>${escapeHtml(String(age))}</strong></td>
+                    <td style="font-size:13px;color:var(--text-soft);max-width:180px">${escapeHtml(stage)}</td>
+                    <td><span class="badge-pill" style="background:#fef3c7;color:#92400e">${escapeHtml(String(juz))} جزء</span></td>
+                    <td><span class="badge-pill" style="background:#ecfdf5;color:var(--primary-dark)">${escapeHtml(path)}</span></td>
+                    <td>${agree ? '<span class="check-icon">✓</span>' : '<span style="color:#ef4444">✗</span>'}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:14px;color:var(--text-soft);font-size:13px;text-align:center">
+          عرض ${filtered.length} من أصل ${allData.length} تسجيل
+        </div>
+      `;
+    }
+
+    function exportCSV() {
+      if (allData.length === 0) {
+        alert('لا توجد بيانات للتصدير');
+        return;
+      }
+      const headers = [
+        'التاريخ والوقت',
+        'الاسم الثلاثي',
+        'رقم الجوال',
+        'العمر',
+        'المرحلة الدراسية أو الوظيفة',
+        'عدد الأجزاء',
+        'المسار',
+        'تعهد بالالتزام'
+      ];
+      const csvRows = [headers.join(',')];
+
+      allData.forEach(row => {
+        const cells = row.map((cell, idx) => {
+          if (cell instanceof Date) {
+            cell = cell.toLocaleString('ar-EG');
+          }
+          let str = String(cell ?? '');
+          if (/^[=+\-@]/.test(str)) str = "'" + str;
+          if (str.includes(',') || str.includes('"') || str.includes('\n')) {
+            return '"' + str.replace(/"/g, '""') + '"';
+          }
+          return str;
+        });
+        csvRows.push(cells.join(','));
+      });
+
+      const csv = '\uFEFF' + csvRows.join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `quran_day_registrations_${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;')
+        .replace(/'/g,'&#039;');
+    }
+  </script>
+</body>
+</html>

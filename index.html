@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التسجيل في اليوم القرآني السادس</title>
+  <meta name="description" content="نموذج التسجيل في اليوم القرآني السادس" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #10b981;
+      --primary-bg: #ecfdf5;
+      --accent: #d97706;
+      --bg-1: #064e3b;
+      --bg-2: #065f46;
+      --bg-3: #047857;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-soft: #475569;
+      --border: #e2e8f0;
+      --border-soft: #f1f5f9;
+      --success: #10b981;
+      --error: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Tajawal', 'Cairo', system-ui, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 50%, var(--bg-3) 100%);
+      background-attachment: fixed;
+    }
+
+    body {
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Background shapes */
+    .bg-shapes { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .bg-shapes span {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.4;
+      animation: float 14s ease-in-out infinite;
+    }
+    .bg-shapes span:nth-child(1) {
+      width: 420px; height: 420px;
+      background: var(--primary-light);
+      top: -140px; right: -140px;
+    }
+    .bg-shapes span:nth-child(2) {
+      width: 320px; height: 320px;
+      background: var(--accent);
+      bottom: -100px; left: -100px;
+      animation-delay: -5s;
+    }
+    .bg-shapes span:nth-child(3) {
+      width: 260px; height: 260px;
+      background: #fbbf24;
+      top: 50%; left: 35%;
+      animation-delay: -9s;
+    }
+    @keyframes float {
+      0%,100% { transform: translate(0,0) scale(1); }
+      50% { transform: translate(40px,-30px) scale(1.08); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .header {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 26px;
+      animation: fadeDown .8s ease both;
+    }
+    .header .logo {
+      width: 64px; height: 64px;
+      margin: 0 auto 16px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .header .quran-mark {
+      font-family: 'Amiri', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(8px);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .header h1 {
+      font-family: 'Cairo', sans-serif;
+      font-size: clamp(28px, 5.5vw, 42px);
+      font-weight: 800;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+    .header h1 .highlight {
+      color: var(--accent);
+    }
+    .header p {
+      font-size: 16px;
+      opacity: 0.9;
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5);
+      animation: fadeUp .9s ease both;
+    }
+
+    @media (max-width: 600px) { .card { padding: 28px 20px; } }
+
+    .form-row { margin-bottom: 20px; }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    label .req { color: var(--error); margin-right: 2px; }
+    label .optional {
+      font-weight: 400;
+      color: var(--text-soft);
+      font-size: 12px;
+      margin-right: 4px;
+    }
+
+    .input-wrap { position: relative; }
+    .input-wrap .icon {
+      position: absolute;
+      top: 50%; right: 14px;
+      transform: translateY(-50%);
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 44px 13px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #f8fafc;
+      color: var(--text);
+      transition: all .2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(5,150,105,0.12);
+    }
+    textarea { resize: vertical; min-height: 90px; padding: 13px 14px; }
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2212%22%20height%3D%228%22%20viewBox%3D%220%200%2012%208%22%3E%3Cpath%20fill%3D%22%23475569%22%20d%3D%22M6%208L0%200h12z%22/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 14px center;
+      background-size: 12px;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none; margin: 0;
+    }
+
+    /* Radio Cards */
+    .radio-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 540px) { .radio-group { grid-template-columns: 1fr; } }
+
+    .radio-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .radio-card:hover {
+      border-color: var(--primary-light);
+      background: var(--primary-bg);
+    }
+    .radio-card input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .radio-card .dot {
+      width: 22px; height: 22px;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: all .2s;
+      position: relative;
+    }
+    .radio-card .dot::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: var(--primary);
+      transform: scale(0);
+      transition: transform .2s;
+    }
+    .radio-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-bg);
+      box-shadow: 0 0 0 3px rgba(5,150,105,0.1);
+    }
+    .radio-card.selected .dot { border-color: var(--primary); }
+    .radio-card.selected .dot::after { transform: scale(1); }
+    .radio-card .label-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .radio-card .label-text .num {
+      color: var(--primary);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+    }
+
+    /* Checkbox Agreement */
+    .agreement-wrap {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .agreement-wrap:hover { border-color: var(--accent); }
+    .agreement-wrap.checked {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border-color: var(--primary);
+    }
+    .agreement-wrap input { display: none; }
+    .agreement-wrap .box {
+      width: 24px; height: 24px;
+      border: 2px solid #d97706;
+      border-radius: 6px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      transition: all .2s;
+      margin-top: 1px;
+    }
+    .agreement-wrap .box svg {
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all .2s;
+      color: #fff;
+    }
+    .agreement-wrap.checked .box {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .agreement-wrap.checked .box svg { opacity: 1; transform: scale(1); }
+    .agreement-wrap .text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #78350f;
+      line-height: 1.5;
+    }
+    .agreement-wrap.checked .text { color: #064e3b; }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 12px;
+      margin-top: 6px;
+      display: none;
+    }
+    .form-row.invalid input,
+    .form-row.invalid select,
+    .form-row.invalid textarea { border-color: var(--error); }
+    .form-row.invalid .radio-card { border-color: var(--error); }
+    .form-row.invalid .error-msg { display: block; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all .25s;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px -8px var(--primary);
+    }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 16px 32px -10px var(--primary); }
+    .submit-btn:active { transform: translateY(0); }
+    .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      display: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Success screen */
+    .success {
+      display: none;
+      text-align: center;
+      padding: 40px 10px;
+    }
+    .success .check {
+      width: 90px; height: 90px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pop .5s cubic-bezier(.68,-0.55,.27,1.55) both;
+      box-shadow: 0 20px 40px -10px var(--primary);
+    }
+    .success h2 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 26px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .success p {
+      color: var(--text-soft);
+      line-height: 1.8;
+      margin-bottom: 22px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .success .dua {
+      font-family: 'Amiri', serif;
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+    .success button {
+      padding: 12px 32px;
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      border-radius: 10px;
+      font-weight: 600;
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .success button:hover { background: var(--primary); color: #fff; }
+    @keyframes pop { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+
+    .footer {
+      text-align: center;
+      color: rgba(255,255,255,0.75);
+      font-size: 13px;
+      margin-top: 26px;
+      line-height: 1.6;
+    }
+    .footer .ayah {
+      font-family: 'Amiri', serif;
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .toast {
+      position: fixed;
+      top: 20px; left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: var(--text);
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      z-index: 100;
+      transition: transform .35s cubic-bezier(.68,-0.55,.27,1.55);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .toast.error { background: var(--error); }
+  </style>
+</head>
+<body>
+  <div class="bg-shapes"><span></span><span></span><span></span></div>
+
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <div class="quran-mark">ﷲ</div>
+      </div>
+      <div class="badge">📖 فعالية قرآنية</div>
+      <h1>التسجيل في <span class="highlight">اليوم القرآني السادس</span></h1>
+      <p>يرجى تعبئة البيانات بدقة والالتزام بشروط البرنامج. نسأل الله أن يبارك لكِ في حفظكِ وأن يوفقكِ لختم كتابه الكريم.</p>
+    </div>
+
+    <div class="card">
+      <form id="regForm" novalidate>
+        <!-- الاسم الثلاثي -->
+        <div class="form-row">
+          <label for="name">الاسم الثلاثي <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <input id="name" name="name" type="text" placeholder="مثال: فاطمة أحمد الزهراني" required maxlength="80" autocomplete="name" />
+          </div>
+          <div class="error-msg">الرجاء إدخال الاسم الثلاثي</div>
+        </div>
+
+        <!-- رقم الجوال والعمر -->
+        <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div>
+            <label for="phone">رقم الجوال <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <input id="phone" name="phone" type="tel" inputmode="numeric" placeholder="05XXXXXXXX" required maxlength="15" autocomplete="tel" />
+            </div>
+            <div class="error-msg">الرجاء إدخال رقم جوال صحيح</div>
+          </div>
+
+          <div>
+            <label for="age">العمر <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <input id="age" name="age" type="number" min="5" max="100" placeholder="مثال: 22" required />
+            </div>
+            <div class="error-msg">الرجاء إدخال العمر</div>
+          </div>
+        </div>
+
+        <!-- المرحلة الدراسية أو الوظيفة -->
+        <div class="form-row">
+          <label for="stage">المرحلة الدراسية أو الوظيفة <span class="optional">(اختياري)</span></label>
+          <div class="input-wrap">
+            <span class="icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <input id="stage" name="stage" type="text" placeholder="مثال: جامعية - كلية طب / موظفة - معلمة" maxlength="100" />
+          </div>
+        </div>
+
+        <!-- عدد الأجزاء -->
+        <div class="form-row">
+          <label for="juz">كم جزءًا من القرآن مُثبت لديكِ وتتقنين حفظه؟ <span class="req">*</span></label>
+          <div class="input-wrap">
+            <span class="icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <input id="juz" name="juz" type="number" min="0" max="30" placeholder="مثال: 10" required />
+          </div>
+          <div class="error-msg">الرجاء إدخال عدد الأجزاء</div>
+        </div>
+
+        <!-- المسار -->
+        <div class="form-row">
+          <label>المسار الذي ترغبين الالتحاق به؟ <span class="req">*</span></label>
+          <div class="radio-group" id="pathGroup">
+            <label class="radio-card">
+              <input type="radio" name="path" value="سرد (5 أجزاء) غيبًا" required>
+              <span class="dot"></span>
+              <span class="label-text">سرد <span class="num">5</span> أجزاء غيبًا</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="path" value="سرد (10 أجزاء) غيبًا">
+              <span class="dot"></span>
+              <span class="label-text">سرد <span class="num">10</span> أجزاء غيبًا</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="path" value="سرد (15 أجزاء) غيبًا">
+              <span class="dot"></span>
+              <span class="label-text">سرد <span class="num">15</span> جزءًا غيبًا</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="path" value="سرد (20 أجزاء) غيبًا">
+              <span class="dot"></span>
+              <span class="label-text">سرد <span class="num">20</span> جزءًا غيبًا</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="path" value="سرد (25 أجزاء) غيبًا">
+              <span class="dot"></span>
+              <span class="label-text">سرد <span class="num">25</span> جزءًا غيبًا</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="path" value="سرد المصحف كاملًا غيبًا">
+              <span class="dot"></span>
+              <span class="label-text">سرد <span class="num">المصحف كاملًا</span> غيبًا</span>
+            </label>
+          </div>
+          <div class="error-msg">الرجاء اختيار المسار</div>
+        </div>
+
+        <!-- التعهد -->
+        <div class="form-row">
+          <label class="agreement-wrap" id="agreementWrap">
+            <input type="checkbox" id="agreement" name="agreement" required>
+            <span class="box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span class="text">أتعهد بالالتزام بشروط البرنامج <span class="req">*</span></span>
+          </label>
+          <div class="error-msg">يجب الموافقة على شروط البرنامج</div>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="spinner" id="spinner"></span>
+          <span id="btnText">تأكيد التسجيل في اليوم القرآني</span>
+        </button>
+      </form>
+
+      <div class="success" id="success">
+        <div class="check">
+          <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="dua">تَقَبَّلَ اللهُ مِنكِ</div>
+        <h2>تم التسجيل بنجاح! 🌟</h2>
+        <p>جزاكِ الله خيرًا على تسجيلكِ في اليوم القرآني السادس.<br>سيتم التواصل معكِ قريبًا لتأكيد المشاركة والاستعداد.</p>
+        <button type="button" onclick="resetForm()">تسجيل شخص آخر</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="ayah">﴿ إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ ﴾</div>
+      <p>اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ============================================================
+    // ⚠️ غيّر الرابط أدناه إلى رابط Google Apps Script
+    // ============================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxY5gMd2t_7HukdwqguAh0uc_vFEyQkkFX6--fXCAuRjLsznGRKvG_RUdE4E4oMmLyWdw/exec";
+    // ============================================================
+
+    const form = document.getElementById('regForm');
+    const success = document.getElementById('success');
+    const submitBtn = document.getElementById('submitBtn');
+    const spinner = document.getElementById('spinner');
+    const btnText = document.getElementById('btnText');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg, type='') {
+      toast.textContent = msg;
+      toast.className = 'toast show ' + type;
+      setTimeout(()=> toast.className = 'toast ' + type, 3200);
+    }
+
+    // Radio card behavior
+    document.querySelectorAll('.radio-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.radio-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        card.querySelector('input').checked = true;
+        card.closest('.form-row').classList.remove('invalid');
+      });
+    });
+
+    // Agreement checkbox behavior
+    const agreementWrap = document.getElementById('agreementWrap');
+    const agreementInput = document.getElementById('agreement');
+    agreementWrap.addEventListener('click', (e) => {
+      // Toggle after a tick to allow label behavior
+      setTimeout(() => {
+        if (agreementInput.checked) {
+          agreementWrap.classList.add('checked');
+          agreementWrap.closest('.form-row').classList.remove('invalid');
+        } else {
+          agreementWrap.classList.remove('checked');
+        }
+      }, 10);
+    });
+
+    // Remove invalid state on input
+    document.querySelectorAll('input').forEach(el => {
+      el.addEventListener('input', () => {
+        const row = el.closest('.form-row');
+        if (row && el.value.trim()) row.classList.remove('invalid');
+      });
+    });
+
+    function validate() {
+      let valid = true;
+      const fields = ['name', 'phone', 'age', 'juz'];
+      fields.forEach(f => {
+        const el = document.getElementById(f);
+        const row = el.closest('.form-row');
+        if (f === 'phone') el.value = el.value.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+        const val = el.value.trim();
+        row.classList.remove('invalid');
+        if (!val) { row.classList.add('invalid'); valid = false; return; }
+        if (f === 'phone' && !/^[\d+\-\s()]{7,15}$/.test(val)) {
+          row.classList.add('invalid'); valid = false;
+        }
+        if (f === 'age' && (parseInt(val) < 5 || parseInt(val) > 100)) {
+          row.classList.add('invalid'); valid = false;
+        }
+        if (f === 'juz' && (parseInt(val) < 0 || parseInt(val) > 30)) {
+          row.classList.add('invalid'); valid = false;
+        }
+      });
+
+      // Path
+      const pathChecked = document.querySelector('input[name="path"]:checked');
+      const pathRow = document.querySelector('.radio-group').closest('.form-row');
+      pathRow.classList.remove('invalid');
+      if (!pathChecked) { pathRow.classList.add('invalid'); valid = false; }
+
+      // Agreement
+      const agreeRow = agreementWrap.closest('.form-row');
+      agreeRow.classList.remove('invalid');
+      if (!agreementInput.checked) { agreeRow.classList.add('invalid'); valid = false; }
+
+      return valid;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) {
+        showToast('الرجاء تعبئة جميع الحقول المطلوبة بشكل صحيح', 'error');
+        const firstInvalid = document.querySelector('.form-row.invalid');
+        if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      if (SCRIPT_URL === "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE") {
+        showToast('لم يتم ربط الفورم بعد! راجع ملف التعليمات.', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      spinner.style.display = 'block';
+      btnText.textContent = 'جاري إرسال التسجيل...';
+
+      const data = {
+        name: document.getElementById('name').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        age: document.getElementById('age').value.trim(),
+        stage: document.getElementById('stage').value.trim(),
+        juz: document.getElementById('juz').value.trim(),
+        path: document.querySelector('input[name="path"]:checked').value,
+        agreement: agreementInput.checked ? 'نعم' : 'لا'
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(data)
+        });
+        form.style.display = 'none';
+        success.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        showToast('حدث خطأ في الإرسال، حاول مرة أخرى', 'error');
+        submitBtn.disabled = false;
+        spinner.style.display = 'none';
+        btnText.textContent = 'تأكيد التسجيل في اليوم القرآني';
+      }
+    });
+
+    function resetForm() {
+      form.reset();
+      form.style.display = 'block';
+      success.style.display = 'none';
+      submitBtn.disabled = false;
+      spinner.style.display = 'none';
+      btnText.textContent = 'تأكيد التسجيل في اليوم القرآني';
+      document.querySelectorAll('.radio-card.selected').forEach(c => c.classList.remove('selected'));
+      agreementWrap.classList.remove('checked');
+      document.querySelectorAll('.form-row.invalid').forEach(r => r.classList.remove('invalid'));
+    }
+  </script>
+</body>
+</html>
